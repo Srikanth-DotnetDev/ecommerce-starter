@@ -1,0 +1,54 @@
+@model ecommerce_starter.Models.CartSummaryViewModel
+@{
+    ViewData["Title"] = "Cart Summary";
+}
+
+<h2 class="mb-3">Cart Summary</h2>
+
+@if (!Model.Items.Any())
+{
+    <div class="alert alert-info">Your cart is empty. Browse products and add items.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items.OrderBy(x => x.Name))
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>$@item.UnitPrice.ToString("F2")</td>
+                        <td>@item.Quantity</td>
+                        <td>$@item.LineTotal.ToString("F2")</td>
+                        <td>
+                            <form asp-action="Remove" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Remove One</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end fw-bold">Grand Total:</td>
+                    <td class="fw-bold">$@Model.GrandTotal.ToString("F2")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}
+
+<a asp-controller="Store" asp-action="Index" class="btn btn-primary">Continue Shopping</a>
