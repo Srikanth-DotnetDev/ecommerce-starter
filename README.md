@@ -1,36 +1,26 @@
-# Ecommerce Starter (.NET 10)
+# Ecommerce Starter
 
-A simple ASP.NET Core MVC ecommerce application with:
+A small online store built with ASP.NET Core MVC on .NET 10. Customers sign in, browse products, fill a cart and see their total.
 
-- Customer login
-- Product catalog browsing
-- Add to cart
-- Cart summary with totals
+![CI](https://github.com/Srikanth-DotnetDev/ecommerce-starter/actions/workflows/ci.yml/badge.svg)
 
-## Tech Stack
+## What it shows
 
-- .NET 10
-- ASP.NET Core MVC
-- Cookie Authentication
-- Session-based in-memory cart
+- Cookie authentication, with the store and cart open only to signed-in users
+- A session cart that merges repeat items and tracks quantities
+- Anti-forgery tokens on every form post
+- Services kept separate from controllers through dependency injection
 
-## Demo Credentials
+## Run it
 
-- Username: `customer`
-- Password: `Password@123`
-
-## Run
+You need the .NET 10 SDK.
 
 ```bash
 dotnet run
 ```
 
-Open the app URL shown in terminal, then login and start shopping.
+Sign in with the demo account: `customer` / `Password@123`.
 
-## Main Endpoints
+## Current limits
 
-- `GET /Account/Login`
-- `GET /Store/Index`
-- `POST /Cart/Add`
-- `GET /Cart/Summary`
-- `POST /Cart/Remove`
+This is a learning project. The demo account and product list are hard-coded, carts live in memory, and there is no checkout. Real use would need ASP.NET Core Identity and a database.
